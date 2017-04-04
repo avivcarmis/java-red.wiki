@@ -1,4 +1,3 @@
-# About Graph Execution
 So what exactly is **graph execution**?
 Since **graph execution** is the core of the **JavaRed** library, first, let's discuss the what and why.
 
