@@ -1,4 +1,3 @@
-# The Red Future Module
 The **RedFuture** module provides an implementation of a `Future` that simplify and extend the capabilities of both java [Future](https://docs.oracle.com/javase/7/docs/api/java/util/concurrent/Future.html "`Future`") and Guava [ListenableFuture](https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFuture.html "ListenableFuture"). On top of the RedFuture, the module introduces a new way of managing and timing various result related callbacks.
 
 #### The Module Features
