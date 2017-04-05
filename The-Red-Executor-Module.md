@@ -39,7 +39,7 @@ return hFuture.get();
 
 Comparing to the flow complexity, the code is quite simple an elegant. Now let's talk efficiency. First of all, this is not the only way to implement the flow. We could alternatively, for example, invoke `F` before invoking `D`. This is probably the main downside of synchronous execution. We have to take a guess which one would finish faster, to prevent it from slowing the whole execution. Suppose both `B` and `F` are very time consuming comparing to other tasks, then we have a big problem. We are going to block on `bFuture.get()` for a while and not invoke `F` although `E` has already finished.
 This is not real concurrency. We want to create an idiom where each edge of the graph is completely independent.
-Additionally, it should be noted that the whole process could take a while, and the executing thread is blocking the entire time, altough most of the time it's probably just awaiting some IO response.
+Additionally, it should be noted that the whole process could take a while, and the executing thread is blocking the entire time, although most of the time it's probably just awaiting some IO response.
 
 Let's switch to async implementation.
 
@@ -143,7 +143,7 @@ Result<String> gResult = ifResult(fResult).succeed().produceFutureOf(String.clas
 return ifResults(dResult, gResult).succeed().produceFutureOf(String.class).byExecuting((d, g) -> executeH(d, g));
 ```
 
-Now, this code is completely asynchronous, like the previous one, It automatically catches and propegate failures at any point, and the idiom is neat! Altough this ia a matter of discussion. Note that each line of code exactly matches a line of code in the synchronous code, and this can be even furthur simplified to (notice the lambda expression):
+Now, this code is completely asynchronous, like the previous one, It automatically catches and propagate failures at any point, and the idiom is neat! Altough this ia a matter of discussion. Note that each line of code exactly matches a line of code in the synchronous code, and this can be even further simplified to (notice the lambda expression):
 
 ```
 Result<String> aResult = produceFutureOf(String.class).byExecuting(this::executeA);
@@ -179,7 +179,7 @@ public class Example2 extends RedVoidSynchronizer<String> {
 }
 ```
 
-Note the return types of `Result<OUTPUT>` and `Marker` - we will descuss them below.
+Note the return types of `Result<OUTPUT>` and `Marker` - we will discuss them below.
 
 ###### Defining the Flow
 
@@ -317,7 +317,7 @@ If we transform preconditions with `finish`, it means that each precondition mig
 
 If we wish to have more than 10 `Result` preconditions, we would not receive them as parameters in the executing function or command, but we will receive an instance of `Results`. This object may be queried with an index and expected type with the method `result(int index, Class<T> tClass)`.
 
-Furthur reading is available at the API reference of:
+Further reading is available at the API reference of:
 - https://avivcarmis.github.io/java-red/apidocs/1.0/com/javared/executor/RedSynchronizer.html
 - https://avivcarmis.github.io/java-red/apidocs/1.0/com/javared/executor/RedVoidSynchronizer.html
 - https://avivcarmis.github.io/java-red/apidocs/1.0/com/javared/executor/BaseRedSynchronizer.html
