@@ -127,7 +127,7 @@ Futures.addCallback(executeA(), new FutureCallback<String>() {
 return result;
 ```
 
-**W O W  that escalated quickly!** Needless to say, no one wants to write, and surely not to maintain that piece of code. As far as efficiency goes, this is not bad. The practical down side is error handling, it's quite hard to determine which task failed, it's harder (altough very possible) to make the execution stop if a parallel branch has already failed.
+**W O W  that escalated quickly!** Needless to say, no one wants to write, and surely not to maintain that piece of code. As far as efficiency goes, this is not bad. The practical down side is error handling, it's quite hard to determine which task failed, it's harder (although very possible) to make the execution stop if a parallel branch has already failed.
 
 Not we're ready to see the magic of `RedSynchronizer`:
 
