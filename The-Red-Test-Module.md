@@ -2,9 +2,9 @@ The **Red Test** module provides simple interface for writing and running asynch
 
 ##### Why?
 First things first - what is wrong with just using JUnit as it it?
-Well, when you write synchronous code, you depend on some function or method to return in order to indicate - it's operation is completed. JUnit is depending on that to mark the test as successfull. If an exception was thrown the test is failed, if we want to assert something, we assert it inside the test method body, right? And If we want to wait for something we use `Thread.sleep()`.
+Well, when you write synchronous code, you depend on some function or method to return in order to indicate - it's operation is completed. JUnit is depending on that to mark the test as successful. If an exception was thrown the test is failed, if we want to assert something, we assert it inside the test method body, right? And If we want to wait for something we use `Thread.sleep()`.
 
-When writing asynchronous code, a function may return, but the operation may still be in progress. An exception may be thrown on some nested callback on a different thread without JUnit even knowing about it, we can use JUnit assert interface - but it will not fail the test since JUnit was not there to catch the assertion error, and we definately don't want the thread to go to sleep!
+When writing asynchronous code, a function may return, but the operation may still be in progress. An exception may be thrown on some nested callback on a different thread without JUnit even knowing about it, we can use JUnit assert interface - but it will not fail the test since JUnit was not there to catch the assertion error, and we definitely don't want the thread to go to sleep!
 
 All of those issues are addressed by the Red Test module, and some more:
 - Declaring an asynchronous test.
@@ -88,7 +88,7 @@ respectively.
 Furthur info can be found on the API reference: https://avivcarmis.github.io/java-red/apidocs/1.0/com/javared/test/RedTestContext.html
 
 #### Assertions Inside Callbacks
-Now that we have an async test making non blocking calls, we might want to write some assertions to be validated during test execution. JUnit inroduces a wide verity of assertion methods available under JUnit `Assertion`. These assertion methods are built to throw an assertion error in case the assertion fails, but as we mentioned, JUnit might not be there to catch those errors and fail the test.
+Now that we have an async test making non blocking calls, we might want to write some assertions to be validated during test execution. JUnit introduces a wide verity of assertion methods available under JUnit `Assertion`. These assertion methods are built to throw an assertion error in case the assertion fails, but as we mentioned, JUnit might not be there to catch those errors and fail the test.
 
 `RedTestContext` instance exposes the entire JUnit assertion interface under `redTestContext.assertions`, and those assertions can be executed from every thread, at any time, as long as the test is still active (some fork has not yet completed).
 
@@ -128,7 +128,7 @@ A common practice when testing async execution is to schedule delayed tasks to b
 may be made from anywhere within the context to schedule execution of a given runnable with given delay.
 
 #### Validating Time Periods
-Another common practice when testing async execution is validation of time periods. Namely, validating that from a certain point of the execution to another, a certain period of time *has not passed*, or *has passed*. This may be performed using a test context `TimingValidator`. A `TimingValidator` instance is acquired through `RedTestContext.timingValidator()`, this marks the starting point of a validator. Then, this validator instance may be called to assert a cerain period of time did or did not pass since the moment of it's creation. This is done through a `TimingValidator` instance's:
+Another common practice when testing async execution is validation of time periods. Namely, validating that from a certain point of the execution to another, a certain period of time *has not passed*, or *has passed*. This may be performed using a test context `TimingValidator`. A `TimingValidator` instance is acquired through `RedTestContext.timingValidator()`, this marks the starting point of a validator. Then, this validator instance may be called to assert a certain period of time did or did not pass since the moment of it's creation. This is done through a `TimingValidator` instance's:
 - `validatePassed(long time, TimeUnit unit)`
 - `validatePassed(long timeMillis)`
 - `validateNotPassed(long time, TimeUnit unit)`
