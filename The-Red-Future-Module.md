@@ -54,12 +54,12 @@ public static Future saveToDB() {
 }
 ```
 
-In addition, a new instance of `OpenRedFuture` can follow the status of another `RedFuture` or `ListenableFuture` by using one of the `follow` methods. In this case, the *Success*, *Failure* and *Finish* events of the given future will be propegated to the current one, even if they allready occurred.
+In addition, a new instance of `OpenRedFuture` can follow the status of another `RedFuture` or `ListenableFuture` by using one of the `follow` methods. In this case, the *Success*, *Failure* and *Finish* events of the given future will be propagated to the current one, even if they already occurred.
 
 More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/1.0/com/javared/future/OpenRedFuture.html
 
 #### RedFutureOf`<T>`
-The `RedFutureOf<T>` is a `RedFuture` that on successfull completion, produces a value of `T`. The `RedFutureOf<T>` interface inherits the `RedFuture` interface, this means that each `RedFutureOf` instance is assentionally a `RedFuture` which i can wait for it's success, or get a cause on failure. Additionally, on success event, i can get it's produced value.
+The `RedFutureOf<T>` is a `RedFuture` that on successful completion, produces a value of `T`. The `RedFutureOf<T>` interface inherits the `RedFuture` interface, this means that each `RedFutureOf` instance is essentially a `RedFuture` which i can wait for it's success, or get a cause on failure. Additionally, on success event, i can get it's produced value.
 
 Like `RedFuture`, a `RedFutureOf` instance has two permission levels. The consumer level, which allows adding different callbacks and querying, and the producer level, which in addition, allows marking the future as successfully completed, or failed.
 
@@ -116,7 +116,7 @@ A `RedFutureHub` can be used to track and manage numerous future instances. A `R
 - Adding future to be tacked.
 - Reducing all tracked futures to a single united future.
 
-A new `RedFutureHub` is instatiated through `RedFuture.hub()`.
+A new `RedFutureHub` is instantiated through `RedFuture.hub()`.
 
 ###### Adding Futures
 Adding futures to a `RedFutureHub` instance may be done through *providing* new futures, or *adopting* external futures.
@@ -126,7 +126,7 @@ Adopting futures should be done when we need to track `RedFuture`, `RedFutureOf`
 Example:
 ```
 RedFutureHub hub = RedFuture.hub(); // new hub
-RedFuture consumerFuture = performTask(); // acqiure some consumer level future
+RedFuture consumerFuture = performTask(); // acquire some consumer level future
 hub.adoptFuture(someFuture); // adopt it
 OpenRedFuture producerFuture = hub.provideFuture(); // provide producer level future
 // do something with it:
@@ -148,7 +148,7 @@ An **optimistic** union is acquired by calling `hub.uniteOptimistically()` - thi
 
 A **pessimistic** union is acquired by calling `hub.unitePessimistically()` - this method returns a `RedFuture` that will be triggered with success when all of the hub tracked futures are completed (either with success or failure). It expects all of the tracked futures to finish - hence it's name. This future will not fail.
 
-A **cautious** union is acquired by calling `hub.uniteCautiously()` - this method returns a `RedFuture` that will be triggered with success if and when all of the hub tracked futures are successfully completed, and will be triggered with failure if and when all of the hub tracked futures are completed, and one or more of them has failed. As opposed to opsimistic union, it will not fail on the first failure, but instead, it will first wait for all the futures to complete.
+A **cautious** union is acquired by calling `hub.uniteCautiously()` - this method returns a `RedFuture` that will be triggered with success if and when all of the hub tracked futures are successfully completed, and will be triggered with failure if and when all of the hub tracked futures are completed, and one or more of them has failed. As opposed to optimistic union, it will not fail on the first failure, but instead, it will first wait for all the futures to complete.
 
 
 #### More Stuff
