@@ -248,9 +248,7 @@ After setting all of our preconditions, we declare the way we want to produce an
 We do it by calling either:
 - `execute(command)` - which would expect us to return nothing (more on that later).
 - `produce(Class<T> resultClass)` - which would expect us to return the actual result.
-- `produceFutureOf(Class<T> resultClass)` - which would expect us to return a `Future<T>` of the result.
-- `produceListenableFutureOf(Class<T> resultClass)` - which would expect us to return a `ListenableFuture<T>` of the result.
-- `produceRedFutureOf(Class<T> resultClass)` - which would expect us to return a `RedFuture<T>` of the result.
+- `produceFutureOf(Class<T> resultClass)` - which would expect us to return a future of the result (this could be anything that extends `Future<T>`, i.e. `ListenableFuture<T>`, `RedFutureOf<T>`, etc...).
 
 Examples:
 ```
@@ -260,8 +258,8 @@ produce(String.class)
 execute(...)
 // one result precondition, producing a future of a User class
 ifResult(result).succeed().produceFutureOf(User.class)
-// many different preconditions, producing a ListenableFuture of boolean
-ifResults(result1, result2).fail().andMarkers(marker1).succeed().produceListenableFutureOf(Boolean.class)
+// many different preconditions, producing a future of boolean
+ifResults(result1, result2).fail().andMarkers(marker1).succeed().produceFutureOf(Boolean.class)
 // one result precondition, no value produced
 ifResult(result).succeed().execute(...)
 ```
@@ -284,7 +282,7 @@ ifResult(booleanResult).succeed().produceFutureOf(String.class).byExecuting(bool
     }
 });
 // two preconditions and markers
-ifResults(booleanResult, stringResult).finish().andMarkers(marker).fail().produceRedFutureOf(String.class).byExecuting((bool, string) -> RedFuture.resolvedOf(bool + string));
+ifResults(booleanResult, stringResult).finish().andMarkers(marker).fail().produceFutureOf(String.class).byExecuting((bool, string) -> RedFuture.resolvedOf(bool + string));
 ```
 
 Now let's see some void tasks. Note that void tasks receive a `PendingMarker` instance. This instance will be used to mark the status of the execution. Once should use `pendingMarker.complete()` and `pendingMarker.fail(Throwable cause)` to indicate success or failure respectively. Examples:
