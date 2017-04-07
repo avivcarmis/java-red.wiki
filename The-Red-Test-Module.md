@@ -85,7 +85,7 @@ Either of those is equivalent to calling
 
 respectively.
 
-Furthur info can be found on the API reference: https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/test/RedTestContext.html
+Furthur info can be found on the API reference: https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/test/RedTestContext.html
 
 #### Assertions Inside Callbacks
 Now that we have an async test making non blocking calls, we might want to write some assertions to be validated during test execution. JUnit introduces a wide verity of assertion methods available under JUnit `Assertion`. These assertion methods are built to throw an assertion error in case the assertion fails, but as we mentioned, JUnit might not be there to catch those errors and fail the test.
@@ -118,7 +118,7 @@ public void test(RedTestContext redTestContext) {
 ```
 If the produced result is `null`, the test will fail.
 
-Furthur info can be found on the API reference: https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/test/RedTestContext.Assertions.html
+Furthur info can be found on the API reference: https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/test/RedTestContext.Assertions.html
 
 #### Schedueling Delayed Tasks
 A common practice when testing async execution is to schedule delayed tasks to be executed. `RedTestContext` can be used to help with that! A call to either
@@ -134,7 +134,7 @@ Another common practice when testing async execution is validation of time perio
 - `validateNotPassed(long time, TimeUnit unit)`
 - `validateNotPassed(long timeMillis)`
 
-Furthur info can be found on the API reference: https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/test/RedTestContext.TimingValidator.html
+Furthur info can be found on the API reference: https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/test/RedTestContext.TimingValidator.html
 
 #### Timeout
 Since synchronous execution usually tends less to freeze, JUnit sets no default timeout. This means that a frozen test will not fail until the test is manually stop.
