@@ -30,7 +30,7 @@ future.addFinallyCallback(() -> print("finished!"));
 
 Additionally, the `RedFuture` interface allows for blocking querying through `waitForCompletion` method, and non-blocking querying through `isResolved` method.
 
-More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/future/RedFuture.html
+More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/future/RedFuture.html
 
 ###### Producer Level
 A producer level `RedFuture` is available under `OpenRedFuture` and instantiated through `RedFuture.future()`. A producer level instance introduces several additional method for marking the future as completed. This operation is called *resolving*.
@@ -56,7 +56,7 @@ public static Future saveToDB() {
 
 In addition, a new instance of `OpenRedFuture` can follow the status of another `RedFuture` or `ListenableFuture` by using one of the `follow` methods. In this case, the *Success*, *Failure* and *Finish* events of the given future will be propagated to the current one, even if they already occurred.
 
-More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/future/OpenRedFuture.html
+More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/future/OpenRedFuture.html
 
 #### RedFutureOf`<T>`
 The `RedFutureOf<T>` is a `RedFuture` that on successful completion, produces a value of `T`. The `RedFutureOf<T>` interface inherits the `RedFuture` interface, this means that each `RedFutureOf` instance is essentially a `RedFuture` which i can wait for it's success, or get a cause on failure. Additionally, on success event, i can get it's produced value.
@@ -85,7 +85,7 @@ future.addFinallyCallback(() -> print("finished!"));
 
 Additionally, the `RedFutureOf` interface allows for blocking querying through `waitAndGet` method, and non-blocking querying through `tryGet` method.
 
-More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/future/RedFutureOf.html
+More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/future/RedFutureOf.html
 
 ###### Producer Level
 A producer level `RedFutureOf` is available under `OpenRedFutureOf` and instantiated through `RedFuture.futureOf()`. A producer level instance introduces several additional method for marking the future as completed. This operation is called *resolving*.
@@ -109,7 +109,7 @@ public static FutureOf<String> readFromDB() {
 }
 ```
 
-More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/future/OpenRedFutureOf.html
+More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/future/OpenRedFutureOf.html
 
 #### RedFutureHub
 A `RedFutureHub` can be used to track and manage numerous future instances. A `RedFutureHub` has two main capabilities:
@@ -160,6 +160,6 @@ A **cautious** union is acquired by calling `hub.uniteCautiously()` - this metho
 
 Additionally, it provides a simple method for converting java `Future<T>` and Guava `ListenableFuture<T>` to `RedFutureOf<T>` through the `convert` methods.
 
-More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/future/RedFuture.html
+More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/future/RedFuture.html
 
 Note that everything under the future module is instantiated statically though `RedFuture` class. This means that you don't have to look too much for what you need, just type `RedFuture.` and see what your options are.
