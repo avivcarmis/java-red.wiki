@@ -316,8 +316,8 @@ If we transform preconditions with `finish`, it means that each precondition mig
 If we wish to have more than 10 `Result` preconditions, we would not receive them as parameters in the executing function or command, but we will receive an instance of `Results`. This object may be queried with an index and expected type with the method `result(int index, Class<T> tClass)`.
 
 Further reading is available at the API reference of:
-- https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/executor/RedSynchronizer.html
-- https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/executor/RedVoidSynchronizer.html
-- https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/executor/BaseRedSynchronizer.html
-- https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/executor/BaseRedSynchronizer.Results.html
-- https://avivcarmis.github.io/java-red/apidocs/1.0/io/github/avivcarmis/javared/executor/BaseRedSynchronizer.PendingMarker.html
+- https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/executor/RedSynchronizer.html
+- https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/executor/RedVoidSynchronizer.html
+- https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/executor/BaseRedSynchronizer.html
+- https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/executor/BaseRedSynchronizer.Results.html
+- https://avivcarmis.github.io/java-red/apidocs/latest/io/github/avivcarmis/javared/executor/BaseRedSynchronizer.PendingMarker.html
