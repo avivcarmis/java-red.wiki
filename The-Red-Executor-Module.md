@@ -11,7 +11,7 @@ Le't s dive directly to an example, suppose we want to implement this flow of ta
 where each task produces a `String` result, and expects the result of the previous one, and we should return the result of task `H` either by `String` or by `Future<String>`.
 Lastly, the below methods are provided:
 
-```
+```java
 ListenableFuture<String> executeA();
 ListenableFuture<String> executeB(String aResult);
 ListenableFuture<String> executeC(String aResult);
@@ -25,7 +25,7 @@ ListenableFuture<String> executeH(String dResult, String gResult);
 Now let's try implementing using blocking idiom:
 
 ###### Blocking Implementation
-```
+```java
 String aResult = executeA().get();
 ListenableFuture<String> bFuture = executeB(aResult);
 ListenableFuture<String> cFuture = executeC(aResult);
@@ -44,7 +44,7 @@ Additionally, it should be noted that the whole process could take a while, and 
 Let's switch to async implementation.
 
 ###### Naive Asynchronous Implementation
-```
+```java
 SettableFuture<String> result = SettableFuture.create();
 AtomicReference<String> dResultReference = new AtomicReference<>(null);
 AtomicReference<String> gResultReference = new AtomicReference<>(null);
@@ -132,7 +132,7 @@ return result;
 Not we're ready to see the magic of `RedSynchronizer`:
 
 ###### RedSynchronizer Asynchronous Implementation
-```
+```java
 Result<String> aResult = produceFutureOf(String.class).byExecuting(() -> executeA());
 Result<String> bResult = ifResult(aResult).succeed().produceFutureOf(String.class).byExecuting(a -> executeB(a));
 Result<String> cResult = ifResult(aResult).succeed().produceFutureOf(String.class).byExecuting(a -> executeC(a));
@@ -145,7 +145,7 @@ return ifResults(dResult, gResult).succeed().produceFutureOf(String.class).byExe
 
 Now, this code is completely asynchronous, like the previous one, It automatically catches and propagate failures at any point, and the idiom is neat! Altough this ia a matter of discussion. Note that each line of code exactly matches a line of code in the synchronous code, and this can be even further simplified to (notice the lambda expression):
 
-```
+```java
 Result<String> aResult = produceFutureOf(String.class).byExecuting(this::executeA);
 Result<String> bResult = ifResult(aResult).succeed().produceFutureOf(String.class).byExecuting(this::executeB);
 Result<String> cResult = ifResult(aResult).succeed().produceFutureOf(String.class).byExecuting(this::executeC);
@@ -163,7 +163,7 @@ Now that you've seen the magic, let's dive into the world of `RedSynchronizer` a
 `RedSynchronizer` is an `abstract` class to be extended in order to write an implementation of a flow. The entire idiom is inherited and may be used inside. A `RedSynchronizer` instance receives an input of some type, and produces an output of some type. This is the most common use case. In some flows, no value is actually produced (for example if we want to write to a DB), In such cases we would want to extend `RedVoidSynchronizer` which has no output type.
 When extending either `RedSynchronizer<INPUT>` or `RedVoidSynchronizer<INPUT, OUTPUT>` we have to implement `handle(INPUT input)` method which defines the execution of the flow like so:
 
-```
+```java
 public class Example1 extends RedSynchronizer<String, Boolean> {
     @Override
     protected Result<Boolean> handle(String s) throws Throwable {
@@ -204,7 +204,7 @@ Each task may have preconditions. In our example from above:
 To begin a new statement with preconditions we need the `Result` instance of those preconditions, then we can use `ifResult` or `ifResults`. To begin a new statement with no preconditions we can skip directly to **Declaring the Return Method**.
 
 Examples:
-```
+```java
 ifResult(result)
 ifResults(result1, result2)
 ```
@@ -217,7 +217,7 @@ Once we declared our preconditions using `Result` objects, we have to declare wh
 - `Finish` - will be executed when all the given preconditions completed whether by success or failure.
 
 Examples:
-```
+```java
 ifResult(result).succeed()
 ifResults(result1, result2).fail()
 ```
@@ -228,7 +228,7 @@ If we choose to add markers, we go back to the transforming phase to transform t
 If we don't want to add markers, we can skip directly to **Declaring the Return Method**.
 
 Examples:
-```
+```java
 // this means we schedule the task to be executed if and when result, marker1 and marker2 all succeed
 ifResult(result).succeed().andMarkers(marker1, marker2).succeed()
 // this means we schedule the task to be executed if and when result succeed, marker1 succeed and marker2 fails
@@ -251,7 +251,7 @@ We do it by calling either:
 - `produceFutureOf(Class<T> resultClass)` - which would expect us to return a future of the result (this could be anything that extends `Future<T>`, i.e. `ListenableFuture<T>`, `RedFutureOf<T>`, etc...).
 
 Examples:
-```
+```java
 // no preconditions, producing directly a value of String
 produce(String.class)
 // no preconditions, no value produced
@@ -269,7 +269,7 @@ Now let's run some logic! If we reached this point we've actually finished! At t
 
 Let's see some full examples of tasks producing values:
 
-```
+```java
 // no preconditions
 Result<Boolean> booleanResult = produce(Boolean.class).byExecuting(() -> true);
 Result<String> stringResult = produceFutureOf(String.class).byExecuting(() -> generateFutureOfString());
@@ -287,7 +287,7 @@ ifResults(booleanResult, stringResult).finish().andMarkers(marker).fail().produc
 
 Now let's see some void tasks. Note that void tasks receive a `PendingMarker` instance. This instance will be used to mark the status of the execution. Once should use `pendingMarker.complete()` and `pendingMarker.fail(Throwable cause)` to indicate success or failure respectively. Examples:
 
-```
+```java
 // no preconditions
 Marker marker = execute(pendingMarker -> schedule(() -> pendingMarker.complete()));
 // preconditions and markers
@@ -303,7 +303,7 @@ ifResult(booleanResult).succeed().andMarkers(marker).fail().execute((pendingMark
 ###### Last Few Things to Note
 
 If we transform preconditions with `fail`, it means that we expect all preconditions to fail. In such a case, non of them will produce results. This means that the executed function will not receive any parameters. For example:
-```
+```java
 ifResult(booleanResult).fail().execute((pendingMarker) -> {
     // note that we did not receive any boolean
 });
