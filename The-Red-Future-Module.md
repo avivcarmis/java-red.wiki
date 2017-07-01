@@ -2,9 +2,9 @@ The **RedFuture** module provides an implementation of a `Future` that simplify 
 
 #### The Module Features
 The **RedFuture** module contains 3 basic models:
-1. RedFuture - A void future.
-2. RedFutureOf`<T>`  - A future of type `T`.
-3. RedFutureHub - A container providing, collecting, manging and timing `RedFuture`s.
+1. `RedFuture` - A void future.
+2. `RedFutureOf<T>`  - A future of type `T`.
+3. `RedFutureHub` - A container providing, collecting, manging and timing `RedFuture`s.
 
 #### RedFuture
 A `RedFuture` is a future of `void` result. For example, async DB write will not return any value, but only a way to determine when the operation has completed, and if it failed - what was the cause.
@@ -21,7 +21,7 @@ Each callback registration optionally allows specifying an [Executor](https://do
 
 For example:
 
-```
+```java
 RedFuture future = someTask();
 future.addSuccessCallback(() -> print("success!"));
 future.addFailureCallback(throwable -> print("failed due to " + throwable.getMessage()));
@@ -36,7 +36,7 @@ More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/la
 A producer level `RedFuture` is available under `OpenRedFuture` and instantiated through `RedFuture.future()`. A producer level instance introduces several additional method for marking the future as completed. This operation is called *resolving*.
 Marking the future as successfully completed is done through the simple `future.resolve()`. Marking it as failed is done through `future.fail(throwable)`.
 Example:
-```
+```java
 public static Future saveToDB() {
 	OpenRedFuture future = RedFuture.future();
 	try {
@@ -73,7 +73,7 @@ Each callback registration optionally allows specifying an [Executor](https://do
 
 For example:
 
-```
+```java
 RedFutureOf<String> future = someTask();
 future.addSuccessCallback(stringResult -> print("success, result = " + stringResult));
 
@@ -91,7 +91,7 @@ More info at the API reference: https://avivcarmis.github.io/java-red/apidocs/la
 A producer level `RedFutureOf` is available under `OpenRedFutureOf` and instantiated through `RedFuture.futureOf()`. A producer level instance introduces several additional method for marking the future as completed. This operation is called *resolving*.
 Marking the future as successfully completed is done through the simple `future.resolve(T value)`. Marking it as failed is done through inherited `future.fail(throwable)`.
 Example:
-```
+```java
 public static FutureOf<String> readFromDB() {
 	OpenRedFutureOf<String> future = RedFuture.futureOf();
 	try {
@@ -124,7 +124,7 @@ Providing futures should be done when we need to track a new **producer level** 
 Adopting futures should be done when we need to track `RedFuture`, `RedFutureOf` or `ListenableFuture` that we've received at the **consumer level**.
 
 Example:
-```
+```java
 RedFutureHub hub = RedFuture.hub(); // new hub
 RedFuture consumerFuture = performTask(); // acquire some consumer level future
 hub.adoptFuture(someFuture); // adopt it
