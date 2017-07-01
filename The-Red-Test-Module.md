@@ -30,7 +30,7 @@ It we are to leave the test empty, it'll run like JUnit would run it by default,
 If we are to perform some async operation, this operation will not be over when the call to it will return, right? So we need a way to indicate that the test should wait for it's computation.
 
 First - let's consider an example async method `readFromDB`, which receive a callback that handles a String result. For example:
-```
+```java
 readFromDB(status -> {
     if (status.success()) {
         String result = status.result(); // returns the result
@@ -42,14 +42,14 @@ readFromDB(status -> {
 Now, if we are to write a test calling this method and asserting it's result, we wan't JUnit to know that the computation is still in progress when the test method returns, but then we need some way to indicate the computation status. Enters - `RedTestContext Forks`.
 
 Each async call should create a single fork of the test context. A fork is created using
-```
+```java
 RedTestContext.Fork fork = redTestContext.fork();
 ```
 If no fork is created until the test method returns, and no exception was thrown during that period, the test succeeds. If we fork the context, each fork should successfully complete in order for the test to complete.
 
 Let's write a test making nested `readFromDB` calls.
 
-```
+```java
 @Test
 public void test(RedTestContext redTestContext) {
     RedTestContext.Fork fork1 = redTestContext.fork();
@@ -93,7 +93,7 @@ Now that we have an async test making non blocking calls, we might want to write
 `RedTestContext` instance exposes the entire JUnit assertion interface under `redTestContext.assertions`, and those assertions can be executed from every thread, at any time, as long as the test is still active (some fork has not yet completed).
 
 Let's add an assertion to out test:
-```
+```java
 @Test
 public void test(RedTestContext redTestContext) {
     RedTestContext.Fork fork1 = redTestContext.fork();
