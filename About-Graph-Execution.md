@@ -15,7 +15,7 @@ Example:
 ![Linear Execution Example](https://avivcarmis.github.io/java-red/images/linear-execution.JPG)
 
 Blocking implementation:
-```
+```java
 preformTaskA();
 preformTaskB();
 preformTaskC();
@@ -23,7 +23,7 @@ preformTaskD();
 ```
 
 Non-blocking implementation:
-```
+```java
 preformTaskA().whenFinished(() -> {
 	preformTaskB().whenFinished(() -> {
 		preformTaskC().whenFinished(() -> {
@@ -41,7 +41,7 @@ Example:
 ![Concurrent Execution Example](https://avivcarmis.github.io/java-red/images/concurrent-execution.JPG)
 
 Blocking implementation:
-```
+```java
 Future<?> aFuture = preformTaskA();
 aFuture.get();
 Future<?> bFuture = preformTaskB();
@@ -54,7 +54,7 @@ Future<?> eFuture = preformTaskE();
 ```
 
 Non-blocking implementation:
-```
+```java
 preformTaskA().whenFinished(() -> {
     CountDownLatch latch = new CountDownLatch(2);
     Runnable onFinish = () -> {
